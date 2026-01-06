@@ -12,6 +12,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={GuestPortal} />
+      <Route path="/admin" component={AdminLayout} />
       <Route path="/admin/:rest*" component={AdminLayout} />
       <Route component={NotFound} />
     </Switch>
