@@ -104,8 +104,11 @@ export default function GuestPortal() {
     onSuccess: () => {
       setStep("success");
     },
-    onError: () => {
-      toast({ title: "Invalid or expired OTP", variant: "destructive" });
+    onError: (error: Error) => {
+      const message = error.message.includes("name") 
+        ? "Name must be at least 2 characters" 
+        : "Invalid or expired OTP";
+      toast({ title: message, variant: "destructive" });
     },
   });
 
