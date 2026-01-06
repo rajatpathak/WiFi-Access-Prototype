@@ -138,7 +138,7 @@ export default function LogsPage({ selectedCenter }: LogsPageProps) {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-muted-foreground">Total Events</p>
-                <p className="text-2xl font-bold" data-testid="stat-total-events">{mockLogs.length}</p>
+                <p className="text-2xl font-bold" data-testid="stat-total-events">{logs.length}</p>
               </div>
               <div className="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
                 <Info className="h-5 w-5 text-blue-600 dark:text-blue-400" />
