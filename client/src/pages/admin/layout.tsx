@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Switch, Route } from "wouter";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
@@ -9,10 +9,21 @@ import DevicesPage from "./devices";
 import LogsPage from "./logs";
 import AccessCodesPage from "./access-codes";
 import SettingsPage from "./settings";
+import AdminLogin from "./login";
 import NotFound from "@/pages/not-found";
 
 export default function AdminLayout() {
   const [selectedCenter, setSelectedCenter] = useState("all");
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    const loggedIn = sessionStorage.getItem("adminLoggedIn") === "true";
+    setIsLoggedIn(loggedIn);
+  }, []);
+
+  if (!isLoggedIn) {
+    return <AdminLogin onLogin={() => setIsLoggedIn(true)} />;
+  }
 
   const style = {
     "--sidebar-width": "17rem",

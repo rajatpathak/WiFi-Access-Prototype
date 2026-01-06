@@ -61,6 +61,7 @@ export default function GuestPortal() {
   const [selectedCenter, setSelectedCenter] = useState<string>("");
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState("");
+  const [devOtp, setDevOtp] = useState<string | null>(null);
   const { toast } = useToast();
 
   const [formData, setFormData] = useState({
@@ -79,9 +80,13 @@ export default function GuestPortal() {
 
   const sendOtpMutation = useMutation({
     mutationFn: async () => {
-      return apiRequest("POST", "/api/auth/otp/request", { phone, centerId: selectedCenter });
+      const response = await apiRequest("POST", "/api/auth/otp/request", { phone, centerId: selectedCenter });
+      return response.json();
     },
-    onSuccess: () => {
+    onSuccess: (data: { success: boolean; otp?: string }) => {
+      if (data.otp) {
+        setDevOtp(data.otp);
+      }
       toast({ title: "OTP sent successfully" });
       setStep("otp-verify");
     },
@@ -298,6 +303,29 @@ export default function GuestPortal() {
           </p>
           <p className="font-mono font-medium">{phone}</p>
         </div>
+        {devOtp && (
+          <div className="bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 rounded-md p-3">
+            <p className="text-xs text-amber-700 dark:text-amber-300 text-center mb-2">
+              Dev Mode - Your OTP:
+            </p>
+            <div className="flex items-center justify-center gap-2">
+              <code className="text-lg font-mono font-bold text-amber-900 dark:text-amber-100 bg-amber-100 dark:bg-amber-900 px-3 py-1 rounded" data-testid="text-dev-otp">
+                {devOtp}
+              </code>
+              <Button 
+                size="sm" 
+                variant="outline" 
+                onClick={() => {
+                  setOtp(devOtp);
+                  toast({ title: "OTP filled" });
+                }}
+                data-testid="button-fill-otp"
+              >
+                Fill
+              </Button>
+            </div>
+          </div>
+        )}
         <div className="flex justify-center">
           <InputOTP
             maxLength={6}

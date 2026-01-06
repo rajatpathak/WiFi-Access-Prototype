@@ -160,7 +160,13 @@ export async function registerRoutes(
         centerId,
       });
       
-      res.json({ success: true, message: "OTP sent successfully" });
+      // Return OTP in development mode for testing
+      const isDev = process.env.NODE_ENV !== "production";
+      res.json({ 
+        success: true, 
+        message: "OTP sent successfully",
+        ...(isDev && { otp })
+      });
     } catch (error) {
       if (error instanceof z.ZodError) {
         return res.status(400).json({ error: error.errors });
