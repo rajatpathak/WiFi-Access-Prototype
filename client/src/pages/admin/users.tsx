@@ -168,7 +168,7 @@ export default function UsersPage({ selectedCenter }: UsersPageProps) {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-muted-foreground">Total Today</p>
-                <p className="text-2xl font-bold" data-testid="stat-total-today">{mockUsers.length}</p>
+                <p className="text-2xl font-bold" data-testid="stat-total-today">{users.length}</p>
               </div>
               <div className="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
                 <RefreshCw className="h-5 w-5 text-blue-600 dark:text-blue-400" />
